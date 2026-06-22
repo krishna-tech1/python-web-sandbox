@@ -191,6 +191,7 @@ main {
     border-right: 1px solid var(--border-color);
     position: relative;
     background: rgba(15, 23, 42, 0.4);
+    min-height: 0;
 }
 
 .section-header {
@@ -222,6 +223,7 @@ main {
     flex-direction: column;
     background: rgba(15, 23, 42, 0.85);
     backdrop-filter: blur(16px);
+    min-height: 0;
 }
 
 .output-controls {
@@ -247,16 +249,16 @@ main {
 }
 
 .console-output::-webkit-scrollbar-track {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.03);
 }
 
 .console-output::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.25);
     border-radius: 4px;
 }
 
 .console-output::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.4);
 }
 
 .output-line {
