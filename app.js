@@ -1,4 +1,7 @@
-// Monaco Editor configuration
+// Save original AMD loaders to prevent conflicts with browser extensions/instrumentation
+const _originalRequire = window.require;
+const _originalDefine = window.define;
+
 let editor;
 require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs' } });
 
@@ -19,6 +22,19 @@ require(['vs/editor/editor.main'], function() {
         lineHeight: 22,
         padding: { top: 16 }
     });
+
+    // Restore original loaders to keep global namespace clean
+    if (_originalRequire !== undefined) {
+        window.require = _originalRequire;
+    } else {
+        delete window.require;
+    }
+    
+    if (_originalDefine !== undefined) {
+        window.define = _originalDefine;
+    } else {
+        delete window.define;
+    }
 });
 
 // App State & Pyodide initialization
@@ -34,7 +50,6 @@ async function initPyodide() {
             indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.1/full/",
             stdin: () => {
                 const userInput = prompt("Python script requests input:");
-                // Log the user input to console output so it is visible in the console log
                 if (userInput !== null) {
                     appendConsoleOutput(userInput);
                     return userInput;
@@ -52,7 +67,6 @@ async function initPyodide() {
         // Hide loading spinner and update status
         statusIndicator.style.display = 'none';
         runBtn.removeAttribute('disabled');
-        // Update the run button content to show the icon and new text
         runBtn.innerHTML = `
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="5 3 19 12 5 21 5 3"/>
@@ -79,12 +93,48 @@ function appendConsoleOutput(text, type = '') {
     lineEl.textContent = text;
     consoleEl.appendChild(lineEl);
     consoleEl.scrollTop = consoleEl.scrollHeight;
+
+    // Show indicator on Console tab if console is currently hidden
+    if (window.innerWidth <= 768) {
+        const consoleTab = document.getElementById('tab-console');
+        if (consoleTab && !consoleTab.classList.contains('active')) {
+            const badge = document.getElementById('console-badge');
+            if (badge) badge.style.display = 'inline-block';
+        }
+    }
+}
+
+// Global switch tab function
+function switchTab(target) {
+    const tabEditor = document.getElementById('tab-editor');
+    const tabConsole = document.getElementById('tab-console');
+    const editorSection = document.querySelector('.editor-section');
+    const outputSection = document.querySelector('.output-section');
+    const consoleBadge = document.getElementById('console-badge');
+
+    if (target === 'editor') {
+        tabEditor.classList.add('active');
+        tabConsole.classList.remove('active');
+        editorSection.classList.add('active');
+        outputSection.classList.remove('active');
+    } else {
+        tabEditor.classList.remove('active');
+        tabConsole.classList.add('active');
+        editorSection.classList.remove('active');
+        outputSection.classList.add('active');
+        if (consoleBadge) consoleBadge.style.display = 'none';
+    }
 }
 
 // Execution Logic
 async function runPythonCode() {
     if (!pyodideInstance || !editor) return;
     
+    // Auto-switch to console tab on mobile when running code
+    if (window.innerWidth <= 768) {
+        switchTab('console');
+    }
+
     const runBtn = document.getElementById('run-btn');
     const code = editor.getValue();
     
@@ -95,7 +145,6 @@ async function runPythonCode() {
     appendConsoleOutput('>>> Running python script...', 'system');
     
     try {
-        // Run code asynchronously and capture output
         await pyodideInstance.runPythonAsync(code);
     } catch (err) {
         appendConsoleOutput(err.toString(), 'error');
@@ -121,4 +170,11 @@ document.addEventListener('DOMContentLoaded', () => {
         consoleEl.innerHTML = '';
         appendConsoleOutput('Console cleared.', 'system');
     });
+
+    // Mobile Tabs Switching Click handlers
+    const tabEditor = document.getElementById('tab-editor');
+    const tabConsole = document.getElementById('tab-console');
+    
+    tabEditor.addEventListener('click', () => switchTab('editor'));
+    tabConsole.addEventListener('click', () => switchTab('console'));
 });

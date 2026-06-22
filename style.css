@@ -177,10 +177,110 @@ main {
     position: relative;
 }
 
-@media (max-width: 1024px) {
+/* Mobile Tabs styling */
+.mobile-tabs {
+    display: none;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.85rem;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    transition: color var(--transition-speed);
+}
+
+.tab-btn.active {
+    color: var(--primary);
+}
+
+.tab-btn.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.tab-badge {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--error);
+    border-radius: 50%;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 0.75rem 1rem;
+    }
+    
+    .logo {
+        font-size: 1.1rem;
+    }
+    
+    .logo svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .mobile-tabs {
+        display: flex;
+    }
+
     main {
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr 350px;
+        grid-template-rows: 1fr;
+        height: calc(100vh - 110px); /* header + tabs + footer */
+    }
+
+    /* Hide section on mobile if not active */
+    .editor-section, .output-section {
+        display: none !important;
+        border-right: none;
+        height: 100%;
+    }
+
+    .editor-section.active, .output-section.active {
+        display: flex !important;
+    }
+    
+    .console-output {
+        padding: 1rem;
+        font-size: 0.85rem;
+    }
+    
+    footer {
+        padding: 0.5rem 1rem;
+        flex-direction: column;
+        gap: 0.25rem;
+        text-align: center;
+    }
+}
+
+@media (max-height: 600px) {
+    main {
+        height: calc(100vh - 90px);
     }
 }
 

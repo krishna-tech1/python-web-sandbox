@@ -34,8 +34,16 @@
         </div>
     </header>
 
+    <nav class="mobile-tabs" aria-label="Mobile Navigation">
+        <button id="tab-editor" class="tab-btn active">Editor</button>
+        <button id="tab-console" class="tab-btn">
+            Console
+            <span class="tab-badge" id="console-badge" style="display: none;"></span>
+        </button>
+    </nav>
+
     <main>
-        <section class="editor-section" aria-label="Code Editor">
+        <section class="editor-section active" aria-label="Code Editor">
             <div class="section-header">
                 <span class="section-title">main.py</span>
                 <div class="status-indicator" id="status-indicator">
