@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Sandbox - Online Web Interpreter</title>
+    <meta name="description" content="A premium online Python interpreter running completely client-side in WebAssembly. Edit, run, and export your Python scripts directly in the browser.">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs/loader.min.js"></script>
+    
+    <!-- Pyodide Loader -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m10 16 6-6-6-6"/>
+                <path d="M4 21V11a7 7 0 0 1 7-7h1"/>
+            </svg>
+            Python<span>Sandbox</span>
+        </div>
+        
+        <div class="header-actions">
+            <button id="run-btn" class="btn btn-primary" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span>Loading Pyodide...</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="editor-section" aria-label="Code Editor">
+            <div class="section-header">
+                <span class="section-title">main.py</span>
+                <div class="status-indicator" id="status-indicator">
+                    <div class="spinner"></div>
+                    <span id="status-text">Initializing engine...</span>
+                </div>
+            </div>
+            <div id="editor-container"></div>
+        </section>
+
+        <section class="output-section" aria-label="Execution Output">
+            <div class="section-header">
+                <span class="section-title">Console Output</span>
+                <div class="output-controls">
+                    <button id="clear-btn" class="btn btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.75rem;">Clear</button>
+                </div>
+            </div>
+            <div class="console-output" id="output-console">
+                <div class="output-line system">Python Web Interpreter Sandbox initialized. Ready to execute code.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>Powered by Pyodide (WASM) & Monaco Editor</div>
+        <div>
+            <a href="https://pyodide.org" target="_blank" rel="noopener noreferrer">Pyodide Docs</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
